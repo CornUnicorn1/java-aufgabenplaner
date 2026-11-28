@@ -10,13 +10,18 @@ public class Main {
             System.out.println("3. Aufgabe als fertig markieren");
             System.out.println("4. Programm beenden");
 
-            Scanner scanner = new Scanner(System.in);
+            Scanner optionScanner = new Scanner(System.in);
+            Scanner titelScanner = new Scanner(System.in);
 
             System.out.print("Option: ");
-            int option = scanner.nextInt();
+            int option = optionScanner.nextInt();
 
             if (option == 1) {
+                System.out.print("Titel eingeben: ");
+                String titel = titelScanner.nextLine();
 
+                Aufgabe a = new Aufgabe(titel);
+                System.out.println("Neue Aufgabe: " + a.titel);
             } else if (option == 2) {
 
             } else if (option == 3) {
