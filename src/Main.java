@@ -29,11 +29,36 @@ public class Main {
 
                 System.out.println("Neue Aufgabe: \"" + a.title + "\"");
             } else if (option == 2) {
-                for (Aufgabe x : taskList) {
-                    System.out.println(x.title);
+                if (taskList.size() == 0) {
+                    System.out.println("Keine Aufgaben.");
+                }
+                else {
+                    System.out.println("Alle Aufgaben:");
+                    for (int i = 0; i < taskList.size(); i++) {
+                        System.out.println((i + 1) + ". " + taskList.get(i).title + "; Fertig: " + taskList.get(i).isDone);
+                    }
                 }
             } else if (option == 3) {
+                if (taskList.size() == 0) {
+                    System.out.println("Keine Aufgaben.");
+                }
+                else {
+                    System.out.println("Alle Aufgaben:");
+                    for (int i = 0; i < taskList.size(); i++) {
+                        System.out.println((i + 1) + ". " + taskList.get(i).title);
+                    }
 
+                    System.out.print("Welche Aufgabe ist fertig:");
+                    int number = optionScanner.nextInt();
+
+                    if (number >= 1 && number <= taskList.size()) {
+                        Aufgabe a = taskList.get(number - 1);
+                        a.isDone = true;
+                        System.out.println("Aufgabe \"" + a.title + "\" ist fertig.");
+                    } else {
+                        System.out.println("Falsche Nummer.");
+                    }
+                }
             } else if (option == 4) {
                 System.out.println("Das Programm ist beendet.");
                 break;
