@@ -1,9 +1,9 @@
 public class Aufgabe {
-    String titel;
-    boolean fertig;
+    String title;
+    boolean isDone;
 
-    public Aufgabe(String titel) {
-        this.titel = titel;
-        this.fertig = false;
+    public Aufgabe(String title) {
+        this.title = title;
+        this.isDone = false;
     }
 }
